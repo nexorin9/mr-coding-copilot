@@ -1,0 +1,353 @@
+/* ------------------------------------------------------------------ */
+/* 病案首页协同审核工作台 · 4 栏 CSS Grid 真实布局                       */
+/* ------------------------------------------------------------------ */
+/* Task 16 落盘:grid-template-columns + 配色 token 复用 +              */
+/*   改码红字 800ms 高亮 + 采纳绿 800ms 高亮 + 响应式 ≤ 1024px 折叠       */
+/* 配色 token 在 base.html :root 定义;此处只引用,不重定义色值            */
+/* ------------------------------------------------------------------ */
+
+/* ---- 4 栏 grid 容器(base.html 内联 .grid-4 同样定义,此处为外链版;     */
+/*      选择器以类为准,二者同时存在以支持单文件渲染与外链两种访问路径)     */
+.grid-4 {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr 1.1fr 0.9fr; /* 病程略宽 */
+  gap: 1px;                       /* gap 间隙填色 = 1px 分隔线 */
+  background: var(--border-soft);
+  min-height: calc(100vh - 56px); /* 顶部 toolbar 之下铺满 */
+}
+
+.col {
+  background: var(--surface);
+  padding: var(--space-2);
+  overflow-y: auto;
+}
+
+.col h2 {
+  margin: 0 0 var(--space-1) 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.col__placeholder {
+  color: var(--text-faint);
+  font-size: 12.5px;
+  font-family: var(--font-mono);
+  padding: var(--space-1);
+  background: var(--code-bg);
+  border: 1px dashed var(--border);
+  border-radius: 4px;
+}
+
+/* ---- 第 1 栏 · 病程段(section / chunk) ---- */
+.note-section {
+  border: 1px solid var(--border-soft);
+  border-radius: 4px;
+  padding: var(--space-1);
+  margin-bottom: var(--space-1);
+  background: var(--bg);
+}
+.note-section__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-bottom: 4px;
+}
+.note-section__tag {
+  font-size: 11.5px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 500;
+}
+.note-section__body {
+  font-size: 13px;
+  line-height: var(--line-h);
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.note-section__extracted {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.note-section__extracted ul {
+  margin: 4px 0 0 0;
+  padding-left: 18px;
+}
+.phrase-chip {
+  display: inline-block;
+  margin: 2px 4px 2px 0;
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+.phrase-chip:hover { border-color: var(--primary); color: var(--primary); }
+.phrase-chip.is-selected {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+/* ---- 第 2 栏 · 字典候选 ICD 列表 ---- */
+.cand-list { list-style: none; padding: 0; margin: 0; }
+.cand-item {
+  border: 1px solid var(--border-soft);
+  border-radius: 4px;
+  padding: 6px var(--space-1);
+  margin-bottom: 6px;
+  background: var(--surface);
+  font-size: 12.5px;
+}
+.cand-item__code {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--primary);
+  margin-right: 6px;
+  min-width: 64px;
+}
+.cand-item__name { color: var(--text); }
+.cand-item__meta {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-faint);
+  font-size: 11.5px;
+  font-family: var(--font-mono);
+}
+.cand-item.is-primary {
+  border-color: var(--primary);
+  background: #EBF4FF;
+}
+
+/* ---- 第 3 栏 · 跨字段核验 issue ---- */
+.issue-list { list-style: none; padding: 0; margin: 0; }
+.issue-item {
+  border-left: 3px solid var(--border);
+  border-radius: 0 4px 4px 0;
+  padding: 6px var(--space-1);
+  margin-bottom: 6px;
+  background: var(--surface);
+  font-size: 12.5px;
+}
+.issue-item.sev-error   { border-left-color: var(--danger);  background: #FFF5F5; }
+.issue-item.sev-warning { border-left-color: var(--warning); background: #FFFAF0; }
+.issue-item.sev-info    { border-left-color: var(--primary); background: #EBF8FF; }
+.issue-item__head {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  margin-bottom: 2px;
+}
+.issue-item__rule {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-faint);
+}
+.issue-item__msg { color: var(--text); }
+.issue-item__suggestion {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+/* ---- 第 4 栏 · 编码员最终选定 + 审计链 ---- */
+.submit-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  gap: var(--space-1);
+  padding: 6px 0;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border-soft);
+  margin-bottom: var(--space-1);
+}
+.submit-bar__primary { flex: 1 1 auto; white-space: nowrap; }
+.submit-bar__rollback { flex: 0 0 auto; white-space: nowrap; }
+/* 草稿卡标签不逐字换行(UI 基线:禁文字元素逐字竖排) */
+.draft-card__label { white-space: nowrap; }
+
+.draft-card {
+  border: 1px solid var(--primary);
+  border-radius: 4px;
+  padding: var(--space-1);
+  margin-bottom: var(--space-1);
+  background: #EBF4FF;
+  font-size: 13px;
+}
+.draft-card__row {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  padding: 2px 0;
+}
+.draft-card__label {
+  flex: 0 0 88px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.draft-card__value {
+  flex: 1 1 auto;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--text);
+}
+.draft-card.is-edited .draft-card__value.is-primary {
+  animation: flash-red 800ms ease-out 1;
+}
+
+.audit-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 320px;
+  overflow-y: auto;
+}
+.audit-item {
+  border-bottom: 1px solid var(--border-soft);
+  padding: 4px 0;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.audit-item__line1 {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  font-family: var(--font-mono);
+}
+.audit-item__who { color: var(--primary); font-weight: 600; }
+.audit-item__when { color: var(--text-faint); }
+.audit-item__line2 { font-size: 11px; color: var(--text-faint); }
+.audit-item__before, .audit-item__after {
+  font-family: var(--font-mono);
+  color: var(--text);
+}
+.audit-item__before { color: var(--danger); }
+.audit-item__after  { color: var(--success); }
+.audit-item__arrow  { color: var(--text-faint); margin: 0 2px; }
+.audit-item.is-just-added { animation: flash-green 800ms ease-out 1; }
+
+/* ---- 改码红字 / 采纳绿 800ms 高亮动画 ---- */
+@keyframes flash-red {
+  0%   { background: #FED7D7; }
+  60%  { background: #FED7D7; }
+  100% { background: transparent; }
+}
+@keyframes flash-green {
+  0%   { background: #C6F6D5; }
+  60%  { background: #C6F6D5; }
+  100% { background: transparent; }
+}
+
+/* ---- 右上角 toast(提交后展示 HTTP 状态码) ---- */
+.toast {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 99;
+  min-width: 200px;
+  max-width: 360px;
+  padding: 10px 16px;
+  border-radius: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  font-size: 13px;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 200ms ease-out, transform 200ms ease-out;
+  pointer-events: none;
+}
+.toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.toast.is-success { border-left: 3px solid var(--success); }
+.toast.is-error   { border-left: 3px solid var(--danger); }
+
+/* ---- 第 4 栏草稿卡的可编辑控件 ---- */
+.draft-card__input {
+  font: inherit;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.draft-card__input:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+.draft-card__label label { cursor: pointer; }
+
+/* ---- 字典缺失的显式警示(第 2 栏 bootstrap 提示) ---- */
+.col__placeholder.is-warn {
+  border-color: var(--warning);
+  color: var(--warning);
+  background: #FFFAF0;
+  white-space: normal;
+}
+
+/* ---- 最近提交徽标(草稿卡右上角,回显真实 POST 状态码 + 字典版本) ---- */
+.submit-status {
+  flex: 1 1 auto;
+  align-self: center;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.submit-status.is-ok { color: var(--success); background: #F0FFF4; }
+.submit-status.is-fail { color: var(--danger); background: #FFF5F5; }
+
+/* ---- 审计行按归属着色:模型草稿(locate/analyse/verify)vs 人工(manual) ---- */
+.audit-item[data-agent="locate"],
+.audit-item[data-agent="analyse"],
+.audit-item[data-agent="verify"] { border-left: 2px solid var(--primary); padding-left: 6px; }
+.audit-item[data-agent="manual"] { border-left: 2px solid var(--text-faint); padding-left: 6px; }
+
+/* ---- 无障碍:焦点可见 + 尊重系统"减少动效"偏好(UI 基线硬约束) ---- */
+button:focus-visible,
+.submit-bar button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .audit-item.is-just-added,
+  .draft-card.is-edited .draft-card__value.is-primary,
+  .toast { animation: none !important; transition: none !important; }
+}
+
+/* ---- 响应式:≤ 1024px 折叠为单栏 ---- */
+@media (max-width: 1024px) {
+  .grid-4 {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .col { min-height: 240px; }
+  .toolbar { flex-wrap: wrap; min-height: 0; padding: 8px; }
+  .toolbar__form input[type="text"] { min-width: 160px; }
+}

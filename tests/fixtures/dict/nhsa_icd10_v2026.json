@@ -1,0 +1,807 @@
+{
+  "version": "nhsa_icd10_v2026",
+  "发文字号": "医保函〔2026〕001号",
+  "fetched_from": "fixture",
+  "entries": [
+    {
+      "icd_code": "J00",
+      "icd_name": "急性鼻咽炎（普通感冒）"
+    },
+    {
+      "icd_code": "J03.901",
+      "icd_name": "急性扁桃体炎"
+    },
+    {
+      "icd_code": "J04.0",
+      "icd_name": "急性喉炎"
+    },
+    {
+      "icd_code": "J06.901",
+      "icd_name": "上呼吸道感染"
+    },
+    {
+      "icd_code": "J09",
+      "icd_name": "甲型H1N1流感"
+    },
+    {
+      "icd_code": "J10.101",
+      "icd_name": "流行性感冒伴其他呼吸道表现"
+    },
+    {
+      "icd_code": "J15.901",
+      "icd_name": "细菌性肺炎"
+    },
+    {
+      "icd_code": "J18.001",
+      "icd_name": "支气管肺炎"
+    },
+    {
+      "icd_code": "J18.901",
+      "icd_name": "肺炎"
+    },
+    {
+      "icd_code": "J20.901",
+      "icd_name": "急性支气管炎"
+    },
+    {
+      "icd_code": "J21.901",
+      "icd_name": "急性细支气管炎"
+    },
+    {
+      "icd_code": "J22",
+      "icd_name": "急性下呼吸道感染"
+    },
+    {
+      "icd_code": "J30.401",
+      "icd_name": "过敏性鼻炎"
+    },
+    {
+      "icd_code": "J31.002",
+      "icd_name": "慢性鼻炎"
+    },
+    {
+      "icd_code": "J32.401",
+      "icd_name": "慢性鼻窦炎"
+    },
+    {
+      "icd_code": "J35.001",
+      "icd_name": "慢性扁桃体炎"
+    },
+    {
+      "icd_code": "J40",
+      "icd_name": "支气管炎"
+    },
+    {
+      "icd_code": "J44.001",
+      "icd_name": "慢性阻塞性肺病伴急性加重"
+    },
+    {
+      "icd_code": "J44.901",
+      "icd_name": "慢性阻塞性肺病"
+    },
+    {
+      "icd_code": "J45.001",
+      "icd_name": "外源性哮喘"
+    },
+    {
+      "icd_code": "J45.903",
+      "icd_name": "哮喘"
+    },
+    {
+      "icd_code": "J46",
+      "icd_name": "哮喘持续状态"
+    },
+    {
+      "icd_code": "J47",
+      "icd_name": "支气管扩张"
+    },
+    {
+      "icd_code": "J60",
+      "icd_name": "煤工尘肺"
+    },
+    {
+      "icd_code": "J84.101",
+      "icd_name": "其他间质性肺病"
+    },
+    {
+      "icd_code": "J90",
+      "icd_name": "胸腔积液"
+    },
+    {
+      "icd_code": "J93.901",
+      "icd_name": "气胸"
+    },
+    {
+      "icd_code": "J96.001",
+      "icd_name": "急性呼吸衰竭"
+    },
+    {
+      "icd_code": "J96.101",
+      "icd_name": "慢性呼吸衰竭"
+    },
+    {
+      "icd_code": "J96.901",
+      "icd_name": "呼吸衰竭"
+    },
+    {
+      "icd_code": "J98.401",
+      "icd_name": "肺不张"
+    },
+    {
+      "icd_code": "I10",
+      "icd_name": "原发性高血压"
+    },
+    {
+      "icd_code": "I15.101",
+      "icd_name": "肾性高血压"
+    },
+    {
+      "icd_code": "I20.001",
+      "icd_name": "不稳定型心绞痛"
+    },
+    {
+      "icd_code": "I20.801",
+      "icd_name": "稳定型心绞痛"
+    },
+    {
+      "icd_code": "I20.901",
+      "icd_name": "心绞痛"
+    },
+    {
+      "icd_code": "I21.001",
+      "icd_name": "急性前壁心肌梗死"
+    },
+    {
+      "icd_code": "I21.101",
+      "icd_name": "急性下壁心肌梗死"
+    },
+    {
+      "icd_code": "I21.301",
+      "icd_name": "急性透壁性心肌梗死"
+    },
+    {
+      "icd_code": "I21.901",
+      "icd_name": "急性心肌梗死"
+    },
+    {
+      "icd_code": "I25.101",
+      "icd_name": "冠心病"
+    },
+    {
+      "icd_code": "I25.102",
+      "icd_name": "冠状动脉粥样硬化性心脏病"
+    },
+    {
+      "icd_code": "I25.201",
+      "icd_name": "陈旧性心肌梗死"
+    },
+    {
+      "icd_code": "I25.901",
+      "icd_name": "缺血性心脏病"
+    },
+    {
+      "icd_code": "I26.901",
+      "icd_name": "肺栓塞"
+    },
+    {
+      "icd_code": "I27.901",
+      "icd_name": "肺源性心脏病"
+    },
+    {
+      "icd_code": "I34.001",
+      "icd_name": "二尖瓣关闭不全"
+    },
+    {
+      "icd_code": "I35.001",
+      "icd_name": "主动脉瓣狭窄"
+    },
+    {
+      "icd_code": "I42.001",
+      "icd_name": "扩张型心肌病"
+    },
+    {
+      "icd_code": "I42.901",
+      "icd_name": "心肌病"
+    },
+    {
+      "icd_code": "I44.101",
+      "icd_name": "一度房室传导阻滞"
+    },
+    {
+      "icd_code": "I48.001",
+      "icd_name": "阵发性心房颤动"
+    },
+    {
+      "icd_code": "I48.901",
+      "icd_name": "心房颤动"
+    },
+    {
+      "icd_code": "I49.301",
+      "icd_name": "室性早搏"
+    },
+    {
+      "icd_code": "I50.001",
+      "icd_name": "充血性心力衰竭"
+    },
+    {
+      "icd_code": "I50.901",
+      "icd_name": "心力衰竭"
+    },
+    {
+      "icd_code": "I60.901",
+      "icd_name": "脑出血"
+    },
+    {
+      "icd_code": "I61.001",
+      "icd_name": "大脑半球出血"
+    },
+    {
+      "icd_code": "I61.901",
+      "icd_name": "脑内出血"
+    },
+    {
+      "icd_code": "I63.401",
+      "icd_name": "脑栓塞"
+    },
+    {
+      "icd_code": "I63.901",
+      "icd_name": "脑梗死"
+    },
+    {
+      "icd_code": "I65.201",
+      "icd_name": "颈内动脉狭窄"
+    },
+    {
+      "icd_code": "I67.201",
+      "icd_name": "大脑动脉粥样硬化"
+    },
+    {
+      "icd_code": "I67.901",
+      "icd_name": "脑血管病"
+    },
+    {
+      "icd_code": "I70.901",
+      "icd_name": "动脉粥样硬化"
+    },
+    {
+      "icd_code": "I80.201",
+      "icd_name": "下肢深静脉血栓形成"
+    },
+    {
+      "icd_code": "I83.901",
+      "icd_name": "下肢静脉曲张"
+    },
+    {
+      "icd_code": "I95.101",
+      "icd_name": "体位性低血压"
+    },
+    {
+      "icd_code": "I99",
+      "icd_name": "循环系统其他疾患"
+    },
+    {
+      "icd_code": "K21.901",
+      "icd_name": "胃食管反流病"
+    },
+    {
+      "icd_code": "K25.001",
+      "icd_name": "急性胃溃疡伴出血"
+    },
+    {
+      "icd_code": "K25.301",
+      "icd_name": "急性胃溃疡"
+    },
+    {
+      "icd_code": "K25.901",
+      "icd_name": "胃溃疡"
+    },
+    {
+      "icd_code": "K26.901",
+      "icd_name": "十二指肠溃疡"
+    },
+    {
+      "icd_code": "K29.101",
+      "icd_name": "急性胃炎"
+    },
+    {
+      "icd_code": "K29.401",
+      "icd_name": "慢性萎缩性胃炎"
+    },
+    {
+      "icd_code": "K29.501",
+      "icd_name": "慢性胃炎"
+    },
+    {
+      "icd_code": "K29.701",
+      "icd_name": "胃炎"
+    },
+    {
+      "icd_code": "K31.801",
+      "icd_name": "胃排空障碍"
+    },
+    {
+      "icd_code": "K35.801",
+      "icd_name": "急性阑尾炎"
+    },
+    {
+      "icd_code": "K35.901",
+      "icd_name": "急性化脓性阑尾炎"
+    },
+    {
+      "icd_code": "K40.901",
+      "icd_name": "腹股沟疝"
+    },
+    {
+      "icd_code": "K42.901",
+      "icd_name": "脐疝"
+    },
+    {
+      "icd_code": "K44.901",
+      "icd_name": "膈疝"
+    },
+    {
+      "icd_code": "K50.901",
+      "icd_name": "克罗恩病"
+    },
+    {
+      "icd_code": "K51.901",
+      "icd_name": "溃疡性结肠炎"
+    },
+    {
+      "icd_code": "K52.901",
+      "icd_name": "非感染性胃肠炎"
+    },
+    {
+      "icd_code": "K56.701",
+      "icd_name": "肠梗阻"
+    },
+    {
+      "icd_code": "K59.001",
+      "icd_name": "便秘"
+    },
+    {
+      "icd_code": "K60.201",
+      "icd_name": "肛裂"
+    },
+    {
+      "icd_code": "K62.101",
+      "icd_name": "直肠息肉"
+    },
+    {
+      "icd_code": "K63.501",
+      "icd_name": "结肠息肉"
+    },
+    {
+      "icd_code": "K70.301",
+      "icd_name": "酒精性肝硬化"
+    },
+    {
+      "icd_code": "K70.901",
+      "icd_name": "酒精性肝病"
+    },
+    {
+      "icd_code": "K74.101",
+      "icd_name": "肝硬化"
+    },
+    {
+      "icd_code": "K75.901",
+      "icd_name": "肝炎"
+    },
+    {
+      "icd_code": "K76.001",
+      "icd_name": "脂肪肝"
+    },
+    {
+      "icd_code": "K80.101",
+      "icd_name": "胆囊结石伴胆囊炎"
+    },
+    {
+      "icd_code": "K80.201",
+      "icd_name": "胆囊结石"
+    },
+    {
+      "icd_code": "K81.001",
+      "icd_name": "急性胆囊炎"
+    },
+    {
+      "icd_code": "K81.901",
+      "icd_name": "胆囊炎"
+    },
+    {
+      "icd_code": "K82.401",
+      "icd_name": "胆囊息肉"
+    },
+    {
+      "icd_code": "K85.901",
+      "icd_name": "急性胰腺炎"
+    },
+    {
+      "icd_code": "K86.101",
+      "icd_name": "慢性胰腺炎"
+    },
+    {
+      "icd_code": "K92.201",
+      "icd_name": "上消化道出血"
+    },
+    {
+      "icd_code": "K92.901",
+      "icd_name": "消化系统疾患"
+    },
+    {
+      "icd_code": "E05.901",
+      "icd_name": "甲状腺功能亢进症"
+    },
+    {
+      "icd_code": "E06.301",
+      "icd_name": "自身免疫性甲状腺炎"
+    },
+    {
+      "icd_code": "E10.901",
+      "icd_name": "1型糖尿病"
+    },
+    {
+      "icd_code": "E11.401",
+      "icd_name": "2型糖尿病伴神经并发症"
+    },
+    {
+      "icd_code": "E11.501",
+      "icd_name": "2型糖尿病伴周围循环并发症"
+    },
+    {
+      "icd_code": "E11.901",
+      "icd_name": "2型糖尿病"
+    },
+    {
+      "icd_code": "E14.901",
+      "icd_name": "糖尿病"
+    },
+    {
+      "icd_code": "E16.201",
+      "icd_name": "低血糖症"
+    },
+    {
+      "icd_code": "E22.001",
+      "icd_name": "肢端肥大症"
+    },
+    {
+      "icd_code": "E23.201",
+      "icd_name": "尿崩症"
+    },
+    {
+      "icd_code": "E66.901",
+      "icd_name": "肥胖症"
+    },
+    {
+      "icd_code": "E78.501",
+      "icd_name": "高脂血症"
+    },
+    {
+      "icd_code": "E87.601",
+      "icd_name": "低钾血症"
+    },
+    {
+      "icd_code": "E87.801",
+      "icd_name": "电解质紊乱"
+    },
+    {
+      "icd_code": "N04.901",
+      "icd_name": "肾病综合征"
+    },
+    {
+      "icd_code": "N17.901",
+      "icd_name": "急性肾衰竭"
+    },
+    {
+      "icd_code": "N18.901",
+      "icd_name": "慢性肾衰竭"
+    },
+    {
+      "icd_code": "N19",
+      "icd_name": "肾衰竭"
+    },
+    {
+      "icd_code": "N20.001",
+      "icd_name": "肾结石"
+    },
+    {
+      "icd_code": "N20.101",
+      "icd_name": "输尿管结石"
+    },
+    {
+      "icd_code": "N21.001",
+      "icd_name": "膀胱结石"
+    },
+    {
+      "icd_code": "N23",
+      "icd_name": "肾绞痛"
+    },
+    {
+      "icd_code": "N28.101",
+      "icd_name": "肾囊肿"
+    },
+    {
+      "icd_code": "N30.001",
+      "icd_name": "急性膀胱炎"
+    },
+    {
+      "icd_code": "N30.901",
+      "icd_name": "膀胱炎"
+    },
+    {
+      "icd_code": "N39.001",
+      "icd_name": "泌尿道感染"
+    },
+    {
+      "icd_code": "N39.401",
+      "icd_name": "尿失禁"
+    },
+    {
+      "icd_code": "N40",
+      "icd_name": "前列腺增生"
+    },
+    {
+      "icd_code": "N45.901",
+      "icd_name": "睾丸炎"
+    },
+    {
+      "icd_code": "N48.101",
+      "icd_name": "龟头炎"
+    },
+    {
+      "icd_code": "N70.101",
+      "icd_name": "慢性输卵管卵巢炎"
+    },
+    {
+      "icd_code": "N73.901",
+      "icd_name": "盆腔炎"
+    },
+    {
+      "icd_code": "N75.101",
+      "icd_name": "前庭大腺囊肿"
+    },
+    {
+      "icd_code": "N76.001",
+      "icd_name": "急性阴道炎"
+    },
+    {
+      "icd_code": "N80.001",
+      "icd_name": "子宫腺肌病"
+    },
+    {
+      "icd_code": "N80.901",
+      "icd_name": "子宫内膜异位症"
+    },
+    {
+      "icd_code": "N81.101",
+      "icd_name": "阴道前壁脱垂"
+    },
+    {
+      "icd_code": "N81.201",
+      "icd_name": "阴道后壁脱垂"
+    },
+    {
+      "icd_code": "N84.001",
+      "icd_name": "子宫内膜息肉"
+    },
+    {
+      "icd_code": "N84.101",
+      "icd_name": "宫颈息肉"
+    },
+    {
+      "icd_code": "N85.001",
+      "icd_name": "子宫内膜增生"
+    },
+    {
+      "icd_code": "N87.101",
+      "icd_name": "宫颈上皮内瘤变I级"
+    },
+    {
+      "icd_code": "N92.001",
+      "icd_name": "月经过多"
+    },
+    {
+      "icd_code": "N92.601",
+      "icd_name": "月经不规则"
+    },
+    {
+      "icd_code": "N94.601",
+      "icd_name": "痛经"
+    },
+    {
+      "icd_code": "N95.101",
+      "icd_name": "更年期综合征"
+    },
+    {
+      "icd_code": "G20",
+      "icd_name": "帕金森病"
+    },
+    {
+      "icd_code": "G25.801",
+      "icd_name": "不宁腿综合征"
+    },
+    {
+      "icd_code": "G30.901",
+      "icd_name": "阿尔茨海默病"
+    },
+    {
+      "icd_code": "G35",
+      "icd_name": "多发性硬化"
+    },
+    {
+      "icd_code": "G40.001",
+      "icd_name": "良性儿童期癫痫"
+    },
+    {
+      "icd_code": "G40.901",
+      "icd_name": "癫痫"
+    },
+    {
+      "icd_code": "G43.901",
+      "icd_name": "偏头痛"
+    },
+    {
+      "icd_code": "G44.101",
+      "icd_name": "血管性头痛"
+    },
+    {
+      "icd_code": "G45.901",
+      "icd_name": "短暂性脑缺血发作"
+    },
+    {
+      "icd_code": "G47.001",
+      "icd_name": "失眠症"
+    },
+    {
+      "icd_code": "G51.001",
+      "icd_name": "面神经炎"
+    },
+    {
+      "icd_code": "G54.501",
+      "icd_name": "神经痛"
+    },
+    {
+      "icd_code": "G56.001",
+      "icd_name": "腕管综合征"
+    },
+    {
+      "icd_code": "G61.001",
+      "icd_name": "吉兰-巴雷综合征"
+    },
+    {
+      "icd_code": "G70.001",
+      "icd_name": "重症肌无力"
+    },
+    {
+      "icd_code": "G81.901",
+      "icd_name": "偏瘫"
+    },
+    {
+      "icd_code": "G91.901",
+      "icd_name": "脑积水"
+    },
+    {
+      "icd_code": "G93.401",
+      "icd_name": "脑白质病"
+    },
+    {
+      "icd_code": "G95.001",
+      "icd_name": "脊髓空洞症"
+    },
+    {
+      "icd_code": "M05.901",
+      "icd_name": "类风湿性关节炎"
+    },
+    {
+      "icd_code": "M10.001",
+      "icd_name": "痛风"
+    },
+    {
+      "icd_code": "M15.901",
+      "icd_name": "多关节病"
+    },
+    {
+      "icd_code": "M16.901",
+      "icd_name": "髋关节病"
+    },
+    {
+      "icd_code": "M17.901",
+      "icd_name": "膝关节病"
+    },
+    {
+      "icd_code": "M19.901",
+      "icd_name": "关节病"
+    },
+    {
+      "icd_code": "M25.501",
+      "icd_name": "关节痛"
+    },
+    {
+      "icd_code": "M32.101",
+      "icd_name": "系统性红斑狼疮"
+    },
+    {
+      "icd_code": "M35.001",
+      "icd_name": "干燥综合征"
+    },
+    {
+      "icd_code": "M41.901",
+      "icd_name": "脊柱侧弯"
+    },
+    {
+      "icd_code": "M47.821",
+      "icd_name": "颈椎病"
+    },
+    {
+      "icd_code": "M48.061",
+      "icd_name": "腰椎管狭窄"
+    },
+    {
+      "icd_code": "M51.201",
+      "icd_name": "腰椎间盘脱出"
+    },
+    {
+      "icd_code": "M54.501",
+      "icd_name": "腰痛"
+    },
+    {
+      "icd_code": "M62.501",
+      "icd_name": "肌肉萎缩"
+    },
+    {
+      "icd_code": "M65.301",
+      "icd_name": "扳机指"
+    },
+    {
+      "icd_code": "M70.501",
+      "icd_name": "肘部滑囊炎"
+    },
+    {
+      "icd_code": "M75.001",
+      "icd_name": "肩周炎"
+    },
+    {
+      "icd_code": "M79.101",
+      "icd_name": "肌痛"
+    },
+    {
+      "icd_code": "M79.301",
+      "icd_name": "筋膜炎"
+    },
+    {
+      "icd_code": "M81.901",
+      "icd_name": "骨质疏松"
+    },
+    {
+      "icd_code": "M84.101",
+      "icd_name": "骨折不愈合"
+    },
+    {
+      "icd_code": "M87.901",
+      "icd_name": "骨坏死"
+    },
+    {
+      "icd_code": "C16.901",
+      "icd_name": "胃恶性肿瘤"
+    },
+    {
+      "icd_code": "C18.701",
+      "icd_name": "乙状结肠恶性肿瘤"
+    },
+    {
+      "icd_code": "C20",
+      "icd_name": "直肠恶性肿瘤"
+    },
+    {
+      "icd_code": "C22.001",
+      "icd_name": "肝细胞癌"
+    },
+    {
+      "icd_code": "C25.901",
+      "icd_name": "胰腺恶性肿瘤"
+    },
+    {
+      "icd_code": "C34.901",
+      "icd_name": "肺恶性肿瘤"
+    }
+  ]
+}

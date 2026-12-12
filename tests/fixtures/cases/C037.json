@@ -1,0 +1,19 @@
+{
+  "case_id": "C037",
+  "dict_version": "nhsa_icd10_v2026",
+  "dict_hash_prefix": "9903f819",
+  "primary_dx": "K35.801",
+  "other_dx": [],
+  "primary_op": "47.09",
+  "other_op": [],
+  "admitted_condition": "急性阑尾炎",
+  "discharge_mode": "治愈",
+  "injury_code": "",
+  "path_dx": "急性阑尾炎临床路径",
+  "autopsy_flag": false,
+  "rescue_count": 0,
+  "ventilator_hours": 0,
+  "is_primary_unique": true,
+  "coder_id": "B-0025",
+  "coded_at": "2026-10-18T09:36:00+00:00"
+}

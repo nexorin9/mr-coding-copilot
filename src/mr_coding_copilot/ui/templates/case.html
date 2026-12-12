@@ -1,0 +1,177 @@
+{# ------------------------------------------------------------------ #}
+{# 病案首页协同审核工作台 · 单病案 4 栏详情页                            #}
+{# ------------------------------------------------------------------ #}
+{# Task 16 落盘:                                                       #}
+{#   - 继承 base.html(顶部 toolbar + 字典状态栏自动继承)                 #}
+{#   - 4 栏 section div(id=col_analyse / col_locate /                  #}
+{#     col_verify / col_assign)真实内容                                  #}
+{#   - 「提交到病案首页」按钮 + AuditLog 列表 ul                        #}
+{#   - 右上角 toast div(sse.js 写状态)                                  #}
+{#   - 引入 sse.js(EventSource 客户端)                                  #}
+{# 病案号从路由 path 参数 {case_id} 注入,默认 C001                      #}
+{# ------------------------------------------------------------------ #}
+{% extends "base.html" %}
+
+{% block title %}病案 {{ case_id | default('C001') }} · 协同审核{% endblock %}
+
+{% block content %}
+  {# 隐藏的 case-id 节点(sse.js 读取,触发 EventSource 订阅) #}
+  <span id="case-id" data-case-id="{{ case_id | default('C001') }}"
+        style="display:none;">{{ case_id | default('C001') }}</span>
+
+  <div class="grid-4">
+    {# ---- 第 1 栏 · 病程 + 候选诊断短语 ---- #}
+    <section class="col" id="col_analyse" aria-label="第 1 栏 病程与候选短语">
+      <h2>第 1 栏 · 病程 + 候选诊断短语</h2>
+      {% if note and note.sections %}
+        {% for sec in note.sections %}
+          <div class="note-section">
+            <div class="note-section__head">
+              <span class="note-section__tag">{{ sec.section | default('主诉') }}</span>
+              <span class="text-faint mono" style="font-size:11px;">
+                #{{ loop.index }} / {{ note.sections | length }}
+              </span>
+            </div>
+            <div class="note-section__body">{{ sec.text }}</div>
+            {% if sec.extracted_phrases %}
+              <div class="note-section__extracted">
+                <strong>候选短语:</strong>
+                <ul>
+                  {% for ph in sec.extracted_phrases %}
+                    <li class="phrase-chip" data-phrase="{{ ph.text }}"
+                        data-section="{{ sec.section }}">{{ ph.text }}</li>
+                  {% endfor %}
+                </ul>
+              </div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      {% else %}
+        <div class="col__placeholder">暂无病程数据(待 HIS 接入或 SSE analyse_done 推送)</div>
+      {% endif %}
+    </section>
+
+    {# ---- 第 2 栏 · 字典候选 ICD ---- #}
+    <section class="col" id="col_locate" aria-label="第 2 栏 字典候选 ICD">
+      <h2>第 2 栏 · 字典候选 ICD</h2>
+      {% if not dict_version or dict_version == '—' %}
+        {# 字典不可用:显式告诉编码员/信息科下一步动作(失败降级 UI 提示) #}
+        <div class="col__placeholder is-warn" id="dict-missing-hint">
+          字典不可用 — 请先运行 python -m mr_coding_copilot.bootstrap_dict
+          抓取国家医保版 ICD 字典,再刷新本页面
+        </div>
+      {% else %}
+        <div class="col__placeholder">点选第 1 栏短语后,字典候选 ICD 在此出现</div>
+      {% endif %}
+    </section>
+
+    {# ---- 第 3 栏 · 跨字段核验 issue ---- #}
+    <section class="col" id="col_verify" aria-label="第 3 栏 跨字段核验">
+      <h2>第 3 栏 · 跨字段核验</h2>
+      <div class="col__placeholder">等待 verify Agent 跑 5 条规则 · 通常 &lt; 200ms</div>
+    </section>
+
+    {# ---- 第 4 栏 · 编码员最终选定 + 审计链 ---- #}
+    <section class="col" id="col_assign" aria-label="第 4 栏 编码员最终选定 + 审计链">
+      <h2>第 4 栏 · 编码员最终选定 + 审计链</h2>
+
+      <div class="submit-bar">
+        <button id="submit-btn" type="button" class="primary submit-bar__primary">
+          提交到病案首页
+        </button>
+        <button id="rollback-btn" type="button" class="submit-bar__rollback"
+                {% if not has_model_draft %}disabled{% endif %}
+                title="{% if has_model_draft %}把主诊断回滚到最近一次模型草稿{% else %}尚无模型草稿可回滚{% endif %}">
+          回滚
+        </button>
+        {% if last_submit %}
+          <span id="submit-status" class="submit-status
+               {% if last_submit.ok %}is-ok{% else %}is-fail{% endif %}"
+               title="最近一次提交病案首页库的结果">
+            {{ '已提交' if last_submit.ok else '提交失败' }}
+            · HTTP {{ last_submit.http_status }} · {{ last_submit.dict_version }}
+          </span>
+        {% endif %}
+      </div>
+
+      <div id="draft-card" class="draft-card is-edited">
+        <div class="draft-card__row">
+          <span class="draft-card__label">主诊断</span>
+          <span id="draft-primary" class="draft-card__value is-primary"
+                data-icd="">{{ draft.primary_dx | default('') }}</span>
+        </div>
+        <div class="draft-card__row">
+          <span class="draft-card__label">其他诊断</span>
+          <span id="draft-other" class="draft-card__value"
+                data-icd="">{{ draft.other_dx | default('') }}</span>
+        </div>
+        <div class="draft-card__row">
+          <span class="draft-card__label">主操作</span>
+          <span id="draft-op" class="draft-card__value"
+                data-icd="">{{ draft.primary_op | default('') }}</span>
+        </div>
+        <div class="draft-card__row">
+          <span class="draft-card__label"><label for="draft-coder-input">编码员工号</label></span>
+          <input id="draft-coder-input" class="draft-card__input" type="text"
+                 value="{{ draft.coder_id or 'coder_001' }}" autocomplete="off"
+                 title="写进审计链 who 与落库 coder_id">
+        </div>
+        <div class="draft-card__row">
+          <span class="draft-card__label"><label for="draft-admitted">入院病情</label></span>
+          <select id="draft-admitted" class="draft-card__input">
+            {% set cur_adm = draft.admitted_condition | default('') %}
+            {% for opt in ['不明', '急', '一般', '情况未详'] %}
+              <option value="{{ opt }}" {% if cur_adm == opt %}selected{% endif %}>{{ opt }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="draft-card__row">
+          <span class="draft-card__label"><label for="draft-discharge">出院方式</label></span>
+          <select id="draft-discharge" class="draft-card__input">
+            {% set cur_dis = draft.discharge_mode | default('') %}
+            {% for opt in ['医嘱离院', '转院', '死亡', '其他'] %}
+              <option value="{{ opt }}" {% if cur_dis == opt %}selected{% endif %}>{{ opt }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="draft-card__row">
+          <span class="draft-card__label">字典版本</span>
+          {# JS 从 data-* 读当前字典版本 + 哈希前 8 位,提交时原样绑定进 MRPage #}
+          <span id="draft-dict" class="draft-card__value"
+                data-dict-version="{{ dict_version | default('—') }}"
+                data-dict-hash="{{ dict_hash | default('—') }}">
+            {{ dict_version | default('—') }} · {{ dict_hash | default('—') }}
+          </span>
+        </div>
+      </div>
+
+      <div class="text-muted" style="font-size:11.5px;margin:8px 0 4px 0;">
+        审计链({{ audit_count | default(0) }} 条)
+      </div>
+      <ul id="audit-list" class="audit-list" aria-live="polite">
+        {% if audit_entries %}
+          {% for a in audit_entries %}
+            <li class="audit-item" data-agent="{{ a.agent_attribution | default('manual') }}">
+              <div class="audit-item__line1">
+                <span class="audit-item__who">{{ a.who }}</span>
+                <span class="audit-item__when">{{ a.when_iso }}</span>
+              </div>
+              <div class="audit-item__line2">
+                <span class="audit-item__before">{{ a.before or '∅' }}</span>
+                <span class="audit-item__arrow">→</span>
+                <span class="audit-item__after">{{ a.after or '∅' }}</span>
+                · {{ a.reason }}
+              </div>
+            </li>
+          {% endfor %}
+        {% endif %}
+      </ul>
+    </section>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  {# 右上角 toast(sse.js 与 submit 按钮共用) #}
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/static/sse.js" defer></script>
+{% endblock %}

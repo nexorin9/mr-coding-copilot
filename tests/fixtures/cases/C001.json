@@ -1,0 +1,22 @@
+{
+  "case_id": "C001",
+  "dict_version": "nhsa_icd10_v2026",
+  "dict_hash_prefix": "9903f819",
+  "primary_dx": "E11.9",
+  "other_dx": [
+    "I10",
+    "E78.5"
+  ],
+  "primary_op": "00.66",
+  "other_op": [],
+  "admitted_condition": "2型糖尿病伴血糖控制不佳",
+  "discharge_mode": "好转",
+  "injury_code": "",
+  "path_dx": "",
+  "autopsy_flag": false,
+  "rescue_count": 0,
+  "ventilator_hours": 0,
+  "is_primary_unique": true,
+  "coder_id": "B-0023",
+  "coded_at": "2026-10-18T09:00:00+00:00"
+}

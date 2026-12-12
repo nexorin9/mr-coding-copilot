@@ -1,0 +1,21 @@
+{
+  "case_id": "C023",
+  "dict_version": "nhsa_icd10_v2026",
+  "dict_hash_prefix": "9903f819",
+  "primary_dx": "I20.901",
+  "other_dx": [
+    "I10"
+  ],
+  "primary_op": "36.061",
+  "other_op": [],
+  "admitted_condition": "心绞痛",
+  "discharge_mode": "好转",
+  "injury_code": "",
+  "path_dx": "冠心病临床路径",
+  "autopsy_flag": false,
+  "rescue_count": 0,
+  "ventilator_hours": 0,
+  "is_primary_unique": true,
+  "coder_id": "B-0031",
+  "coded_at": "2026-10-18T09:22:00+00:00"
+}

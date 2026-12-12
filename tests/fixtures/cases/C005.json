@@ -1,0 +1,21 @@
+{
+  "case_id": "C005",
+  "dict_version": "nhsa_icd10_v2026",
+  "dict_hash_prefix": "9903f819",
+  "primary_dx": "K80.101",
+  "other_dx": [
+    "E11.901"
+  ],
+  "primary_op": "51.23",
+  "other_op": [],
+  "admitted_condition": "胆囊结石伴胆囊炎",
+  "discharge_mode": "好转",
+  "injury_code": "",
+  "path_dx": "",
+  "autopsy_flag": false,
+  "rescue_count": 0,
+  "ventilator_hours": 0,
+  "is_primary_unique": true,
+  "coder_id": "B-0023",
+  "coded_at": "2026-10-18T09:04:00+00:00"
+}

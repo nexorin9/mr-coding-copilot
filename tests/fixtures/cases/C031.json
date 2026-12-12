@@ -1,0 +1,19 @@
+{
+  "case_id": "C031",
+  "dict_version": "nhsa_icd10_v2026",
+  "dict_hash_prefix": "9903f819",
+  "primary_dx": "C18.701",
+  "other_dx": [],
+  "primary_op": "45.76",
+  "other_op": [],
+  "admitted_condition": "乙状结肠恶性肿瘤",
+  "discharge_mode": "未愈",
+  "injury_code": "",
+  "path_dx": "结直肠癌临床路径",
+  "autopsy_flag": false,
+  "rescue_count": 0,
+  "ventilator_hours": 0,
+  "is_primary_unique": true,
+  "coder_id": "B-0024",
+  "coded_at": "2026-10-18T09:30:00+00:00"
+}

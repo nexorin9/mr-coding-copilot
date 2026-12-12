@@ -1,0 +1,22 @@
+{
+  "case_id": "C020",
+  "dict_version": "nhsa_icd10_v2026",
+  "dict_hash_prefix": "9903f819",
+  "primary_dx": "I50.901",
+  "other_dx": [
+    "I10",
+    "E11.901"
+  ],
+  "primary_op": "",
+  "other_op": [],
+  "admitted_condition": "心力衰竭",
+  "discharge_mode": "好转",
+  "injury_code": "",
+  "path_dx": "",
+  "autopsy_flag": false,
+  "rescue_count": 0,
+  "ventilator_hours": 0,
+  "is_primary_unique": true,
+  "coder_id": "B-0023",
+  "coded_at": "2026-10-18T09:19:00+00:00"
+}

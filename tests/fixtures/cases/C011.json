@@ -1,0 +1,21 @@
+{
+  "case_id": "C011",
+  "dict_version": "nhsa_icd10_v2026",
+  "dict_hash_prefix": "9903f819",
+  "primary_dx": "E11.401",
+  "other_dx": [
+    "E11.901"
+  ],
+  "primary_op": "",
+  "other_op": [],
+  "admitted_condition": "2型糖尿病伴神经并发症",
+  "discharge_mode": "好转",
+  "injury_code": "",
+  "path_dx": "",
+  "autopsy_flag": false,
+  "rescue_count": 0,
+  "ventilator_hours": 0,
+  "is_primary_unique": true,
+  "coder_id": "B-0024",
+  "coded_at": "2026-10-18T09:10:00+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "case_id": "C040",
+  "dict_version": "nhsa_icd10_v2026",
+  "dict_hash_prefix": "9903f819",
+  "primary_dx": "I26.901",
+  "other_dx": [
+    "I10"
+  ],
+  "primary_op": "",
+  "other_op": [],
+  "admitted_condition": "肺栓塞",
+  "discharge_mode": "好转",
+  "injury_code": "",
+  "path_dx": "",
+  "autopsy_flag": false,
+  "rescue_count": 1,
+  "ventilator_hours": 0,
+  "is_primary_unique": true,
+  "coder_id": "B-0023",
+  "coded_at": "2026-10-18T09:39:00+00:00"
+}

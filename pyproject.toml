@@ -1,0 +1,80 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mr-coding-copilot"
+version = "0.1.0"
+description = "病案首页协同审核工作台 — 编码员日频 4 栏实时审核 UI（analyse / locate / verify / assign 多 Agent + SSE + 真实写病案首页库）"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "mr-coding-copilot" },
+]
+keywords = [
+    "hospital",
+    "medical-record",
+    "icd-10",
+    "coding",
+    "audit",
+    "fastapi",
+]
+
+dependencies = [
+    "fastapi>=0.110.0",
+    "uvicorn[standard]>=0.27.0",
+    "jinja2>=3.1.3",
+    "pydantic>=2.6.0",
+    "pydantic-settings>=2.2.0",
+    "httpx>=0.27.0",
+    "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=4.1.0",
+    "respx>=0.21.0",
+]
+dev = [
+    "ruff>=0.4.0",
+    "mypy>=1.10.0",
+]
+
+[project.scripts]
+mr-coding-copilot = "mr_coding_copilot.app:main"
+mr-coding-bootstrap-dict = "mr_coding_copilot.bootstrap_dict:main"
+mr-coding-export = "mr_coding_copilot.export:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mr_coding_copilot"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = [
+    "-ra",
+    "--strict-markers",
+    "--strict-config",
+]
+markers = [
+    "unit: pure unit tests (no I/O)",
+    "integration: tests that hit httpx mocks / TestClient",
+    "e2e: end-to-end tests with mock HIS/MR_PAGE servers",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = false
+ignore_missing_imports = true

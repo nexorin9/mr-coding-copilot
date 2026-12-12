@@ -1,0 +1,21 @@
+{
+  "case_id": "C041",
+  "dict_version": "nhsa_icd10_v2026",
+  "dict_hash_prefix": "9903f819",
+  "primary_dx": "J90",
+  "other_dx": [
+    "J18.901"
+  ],
+  "primary_op": "37.12",
+  "other_op": [],
+  "admitted_condition": "胸腔积液",
+  "discharge_mode": "好转",
+  "injury_code": "",
+  "path_dx": "",
+  "autopsy_flag": false,
+  "rescue_count": 0,
+  "ventilator_hours": 0,
+  "is_primary_unique": true,
+  "coder_id": "B-0024",
+  "coded_at": "2026-10-18T09:40:00+00:00"
+}

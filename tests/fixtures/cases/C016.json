@@ -1,0 +1,21 @@
+{
+  "case_id": "C016",
+  "dict_version": "nhsa_icd10_v2026",
+  "dict_hash_prefix": "9903f819",
+  "primary_dx": "I48.901",
+  "other_dx": [
+    "I10"
+  ],
+  "primary_op": "37.34",
+  "other_op": [],
+  "admitted_condition": "心房颤动",
+  "discharge_mode": "好转",
+  "injury_code": "",
+  "path_dx": "",
+  "autopsy_flag": false,
+  "rescue_count": 0,
+  "ventilator_hours": 0,
+  "is_primary_unique": true,
+  "coder_id": "B-0024",
+  "coded_at": "2026-10-18T09:15:00+00:00"
+}

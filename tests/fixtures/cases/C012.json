@@ -1,0 +1,21 @@
+{
+  "case_id": "C012",
+  "dict_version": "nhsa_icd10_v2026",
+  "dict_hash_prefix": "9903f819",
+  "primary_dx": "K92.201",
+  "other_dx": [
+    "K80.101"
+  ],
+  "primary_op": "42.33",
+  "other_op": [],
+  "admitted_condition": "上消化道出血",
+  "discharge_mode": "好转",
+  "injury_code": "",
+  "path_dx": "",
+  "autopsy_flag": false,
+  "rescue_count": 1,
+  "ventilator_hours": 0,
+  "is_primary_unique": true,
+  "coder_id": "B-0025",
+  "coded_at": "2026-10-18T09:11:00+00:00"
+}

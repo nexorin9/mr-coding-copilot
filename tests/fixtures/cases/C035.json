@@ -1,0 +1,19 @@
+{
+  "case_id": "C035",
+  "dict_version": "nhsa_icd10_v2026",
+  "dict_hash_prefix": "9903f819",
+  "primary_dx": "J46",
+  "other_dx": [],
+  "primary_op": "",
+  "other_op": [],
+  "admitted_condition": "哮喘持续状态",
+  "discharge_mode": "好转",
+  "injury_code": "",
+  "path_dx": "",
+  "autopsy_flag": false,
+  "rescue_count": 1,
+  "ventilator_hours": 0,
+  "is_primary_unique": true,
+  "coder_id": "B-0023",
+  "coded_at": "2026-10-18T09:34:00+00:00"
+}

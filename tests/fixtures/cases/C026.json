@@ -1,0 +1,21 @@
+{
+  "case_id": "C026",
+  "dict_version": "nhsa_icd10_v2026",
+  "dict_hash_prefix": "9903f819",
+  "primary_dx": "I61.901",
+  "other_dx": [
+    "I10"
+  ],
+  "primary_op": "01.241",
+  "other_op": [],
+  "admitted_condition": "脑内出血",
+  "discharge_mode": "死亡",
+  "injury_code": "",
+  "path_dx": "脑卒中临床路径",
+  "autopsy_flag": true,
+  "rescue_count": 3,
+  "ventilator_hours": 48,
+  "is_primary_unique": true,
+  "coder_id": "B-0024",
+  "coded_at": "2026-10-18T09:25:00+00:00"
+}

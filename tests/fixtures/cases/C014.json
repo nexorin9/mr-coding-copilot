@@ -1,0 +1,22 @@
+{
+  "case_id": "C014",
+  "dict_version": "nhsa_icd10_v2026",
+  "dict_hash_prefix": "9903f819",
+  "primary_dx": "I70.901",
+  "other_dx": [
+    "I10",
+    "E78.501"
+  ],
+  "primary_op": "39.50",
+  "other_op": [],
+  "admitted_condition": "动脉粥样硬化",
+  "discharge_mode": "好转",
+  "injury_code": "",
+  "path_dx": "",
+  "autopsy_flag": false,
+  "rescue_count": 0,
+  "ventilator_hours": 0,
+  "is_primary_unique": true,
+  "coder_id": "B-0042",
+  "coded_at": "2026-10-18T09:13:00+00:00"
+}

@@ -1,0 +1,316 @@
+{# ------------------------------------------------------------------ #}
+{# 病案首页协同审核工作台 · 4 栏浏览器骨架（base.html）              #}
+{# ------------------------------------------------------------------ #}
+{# Task 15: 顶部 toolbar + 4 栏 CSS Grid 容器 + 字典状态栏            #}
+{# Task 16: case.html 继承本骨架 + 引入 grid.css / sse.js            #}
+{# 配色: --primary #2C5282 / --danger #E53E3E / --success #38A169   #}
+{#       --bg #F7FAFC                                               #}
+{# 字体: system monospace + Inter / system-ui 兜底（无 webfont）      #}
+{# 行高 1.55, 留白 8px / 16px 双档                                   #}
+{# ------------------------------------------------------------------ #}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>{% block title %}病案首页协同审核工作台{% endblock %}</title>
+  <link rel="stylesheet" href="/static/grid.css">
+  <style>
+    /* ---- base.html 自身负责：CSS 变量 + reset + 工具类 ---- */
+    :root {
+      --primary: #2C5282;   /* 主色（按钮 / 链接 / 选中态） */
+      --primary-hover: #2A4E7A;
+      --danger: #E53E3E;    /* 改码警示 */
+      --success: #38A169;   /* 采纳 / 通过 */
+      --warning: #DD6B20;   /* 等待中（弱化用） */
+      --bg: #F7FAFC;        /* 整体背景 */
+      --surface: #FFFFFF;   /* 卡片 / 栏背景 */
+      --text: #1A202C;      /* 主文字 */
+      --text-muted: #4A5568;/* 次要文字 */
+      --text-faint: #718096;/* 弱化文字（版本号 / 抓取时间） */
+      --border: #CBD5E0;    /* 1px 浅灰分隔 */
+      --border-soft: #E2E8F0;
+      --code-bg: #F1F5F9;
+      --space-1: 8px;
+      --space-2: 16px;
+      --space-3: 24px;
+      --line-h: 1.55;
+      --font-sans: "Inter", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB",
+                   "Source Han Sans CN", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Mono", "Consolas", "Menlo",
+                   "SFMono-Regular", "Courier New", monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: var(--line-h);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    code, .mono, kbd, samp { font-family: var(--font-mono); font-size: 12.5px; }
+
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px var(--space-2);
+      border-radius: 4px;
+      line-height: var(--line-h);
+    }
+    button:hover { background: #EDF2F7; }
+    button:disabled { color: var(--text-faint); cursor: not-allowed; }
+
+    button.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    button.primary:hover { background: var(--primary-hover); }
+
+    button.danger {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    button.success {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+
+    input[type="text"], input[type="search"] {
+      font: inherit;
+      padding: 6px var(--space-2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--text);
+      min-width: 240px;
+    }
+    input[type="text"]:focus, input[type="search"]:focus {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    .text-muted { color: var(--text-muted); }
+    .text-faint { color: var(--text-faint); }
+    .text-danger { color: var(--danger); }
+    .text-success { color: var(--success); }
+
+    /* ---- 顶部 toolbar ---- */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-1) var(--space-2);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      min-height: 56px;
+    }
+
+    .toolbar__title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .toolbar__spacer { flex: 1 1 auto; }
+
+    .toolbar__form {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+    }
+
+    .toolbar__form input[type="text"] {
+      min-width: 260px;
+    }
+
+    /* ---- 字典状态栏（顶部右下） ---- */
+    .dict-status {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      font-size: 12.5px;
+      color: var(--text-faint);
+      white-space: nowrap;
+    }
+    .dict-status__label { color: var(--text-muted); }
+    .dict-status__value { font-family: var(--font-mono); }
+    .dict-status__sep { color: var(--border); }
+
+    /* ---- 病案号列表条（/cases 列表页） ---- */
+    .case-list {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-1);
+      flex-wrap: wrap;
+      padding: var(--space-1) var(--space-2);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .case-list__label {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .case-list__items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-1);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .case-list__link {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      padding: 2px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--code-bg);
+      color: var(--primary);
+    }
+    .case-list__link:hover {
+      background: #EDF2F7;
+      text-decoration: none;
+    }
+
+    /* ---- 4 栏 grid 容器（病程略宽） ---- */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr 1.1fr 0.9fr;
+      gap: 1px;                       /* 视觉紧贴 + 边界可见 */
+      background: var(--border-soft);  /* gap 间隙填色 = 1px 分隔线 */
+      min-height: calc(100vh - 56px); /* 顶部 toolbar 之下铺满 */
+    }
+
+    .col {
+      background: var(--surface);
+      padding: var(--space-2);
+      overflow-y: auto;
+    }
+
+    .col h2 {
+      margin: 0 0 var(--space-1) 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: none;
+      letter-spacing: 0.02em;
+    }
+
+    .col__placeholder {
+      color: var(--text-faint);
+      font-size: 12.5px;
+      font-family: var(--font-mono);
+      padding: var(--space-1);
+      background: var(--code-bg);
+      border: 1px dashed var(--border);
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar" role="banner">
+    <div class="toolbar__title">病案首页协同审核工作台</div>
+    <div class="toolbar__spacer"></div>
+
+    <form class="toolbar__form" method="get" action="/cases" role="search">
+      <label for="case_id_input" class="text-muted" style="font-size:12.5px;">导入病案号</label>
+      <input
+        id="case_id_input"
+        name="case_id"
+        type="text"
+        inputmode="text"
+        autocomplete="off"
+        placeholder="C001 ~ C050"
+        pattern="C[0-9]{3}"
+        title="请输入 C001 ~ C050 之间的病案号"
+      >
+      <button type="submit" class="primary">加载</button>
+    </form>
+
+    <div class="toolbar__spacer"></div>
+
+    <div class="dict-status" aria-live="polite" id="dict-status">
+      <span class="dict-status__label">字典版本</span>
+      <span class="dict-status__value" id="dict-version">
+        {% block dict_version %}{{ dict_version | default('—') }}{% endblock %}
+      </span>
+      <span class="dict-status__sep">·</span>
+      <span class="dict-status__label">哈希</span>
+      <span class="dict-status__value" id="dict-hash">
+        {% block dict_hash %}{{ dict_hash | default('—') }}{% endblock %}
+      </span>
+      <span class="dict-status__sep">·</span>
+      <span class="dict-status__label">抓取时间</span>
+      <span class="dict-status__value" id="dict-fetched-at">
+        {% block dict_fetched_at %}{{ dict_fetched_at | default('—') }}{% endblock %}
+      </span>
+    </div>
+  </header>
+
+  {# ---- 病案号列表条（仅 /cases 列表页有 case_ids；详情页为空即不渲染） ---- #}
+  {% if case_ids %}
+    <nav class="case-list" aria-label="待编病案列表">
+      <span class="case-list__label">待编病案</span>
+      <ul class="case-list__items">
+        {% for cid in case_ids %}
+          <li class="case-list__item">
+            <a href="/cases/{{ cid }}" class="case-list__link">{{ cid }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+  {% endif %}
+
+  {# <main> 只做语义容器；网格由各自 content 块内的 .grid-4 负责。
+     若这里也挂 .grid-4，会与 case.html 的 <div class="grid-4"> 双层嵌套，
+     把 4 栏压成 1/4 宽（每个 .col 挤成几十字符）。列表页与详情页都自带 .grid-4。 #}
+  <main role="main">
+    {% block content %}
+      {# 占位 4 栏（列表页/独立渲染 base.html 时用）—— case.html 会整体覆盖本块。 #}
+      <div class="grid-4">
+        <section class="col" id="col_analyse" aria-label="第 1 栏 病程与候选短语">
+          <h2>第 1 栏 · 病程 + 候选诊断短语</h2>
+          <div class="col__placeholder">（列表页：请用上方输入框加载病案号）</div>
+        </section>
+        <section class="col" id="col_locate" aria-label="第 2 栏 字典候选 ICD">
+          <h2>第 2 栏 · 字典候选 ICD</h2>
+          <div class="col__placeholder">（加载病案后自动定位）</div>
+        </section>
+        <section class="col" id="col_verify" aria-label="第 3 栏 跨字段核验">
+          <h2>第 3 栏 · 跨字段核验</h2>
+          <div class="col__placeholder">（自动跑 5 条跨字段规则）</div>
+        </section>
+        <section class="col" id="col_assign" aria-label="第 4 栏 编码员最终选定 + 审计链">
+          <h2>第 4 栏 · 编码员最终选定 + 审计链</h2>
+          <div class="col__placeholder">（编码员敲定 + 提交病案首页库）</div>
+        </section>
+      </div>
+    {% endblock %}
+  </main>
+
+  {# base.html 自身不引 sse.js；case.html 继承后由 case.html 引 ——
+     这样 base.html 可单独被「导入病案号列表页」复用（无 SSE）。 #}
+  {% block scripts %}{% endblock %}
+</body>
+</html>
